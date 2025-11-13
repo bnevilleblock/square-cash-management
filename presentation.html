@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Square Cash Management - Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: #fafafa;
+            color: #2b2b2b;
+        }
+
+        .drawer-controls {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .drawer-controls:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .drawer-controls h2 {
+            color: #2b2b2b;
+            margin-bottom: 24px;
+            font-weight: 600;
+            font-size: 24px;
+            width: 100%;
+        }
+
+        .drawer-controls > button {
+            min-width: 240px;
+            height: 48px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .drawer-operations {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            width: 100%;
+            align-items: center;
+        }
+
+        #drawer-amount {
+            padding: 12px;
+            border: 2px solid #e6e6e6;
+            border-radius: 8px;
+            width: 160px;
+            font-size: 16px;
+            transition: border-color 0.2s ease;
+        }
+
+        #drawer-amount:focus {
+            outline: none;
+            border-color: #006aff;
+        }
+
+        .operations-container {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .device-container {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .device-container:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .register {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+        }
+
+        .register-display {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 200px;
+            background: #2b2b2b;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .register-stand {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            background: #4a4a4a;
+            border-radius: 8px;
+        }
+
+        .cash-drawer {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 40px;
+            background: #2b2b2b;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .handheld {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            margin: 20px auto;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-display {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 280px;
+            background: #2b2b2b;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .terminal-screen {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 240px;
+            background: #1a1a1a;
+            border-radius: 12px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amount-input, .identifier-input {
+            padding: 12px;
+            border: 2px solid #e6e6e6;
+            border-radius: 8px;
+            width: 140px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .amount-input:focus, .identifier-input:focus {
+            outline: none;
+            border-color: #006aff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #006aff;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: #0055cc;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .pending-transactions {
+            margin-top: 24px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .pending-transactions h4 {
+            margin: 0 0 16px 0;
+            color: #2b2b2b;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .pending-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            margin: 8px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+
+        .pending-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+
+        .pending-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            font-size: 14px;
+            color: #4a4a4a;
+        }
+
+        .pending-amount {
+            grid-column: 1 / -1;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2b2b2b;
+            margin-top: 4px;
+        }
+
+        .pending-item button {
+            background-color: #00b300;
+            padding: 8px 16px;
+            font-size: 14px;
+            margin-left: 16px;
+            white-space: nowrap;
+        }
+
+        .pending-item button:hover {
+            background-color: #009900;
+        }
+
+        .drawer-summary {
+            text-align: center;
+            margin: 32px 0;
+            padding: 32px;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .drawer-summary h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #2b2b2b;
+        }
+
+        .drawer-summary h4 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #4a4a4a;
+            margin-bottom: 24px;
+        }
+
+        .device-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #2b2b2b;
+        }
+
+        .transaction-history {
+            margin-top: 32px;
+            padding: 24px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .transaction-history h4 {
+            margin: 0 0 20px 0;
+            color: #2b2b2b;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .transaction-log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: white;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #4a4a4a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+
+        .transaction-log-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transform: translateY(-1px);
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+            color: #2b2b2b;
+            font-size: 16px;
+        }
+
+        [style*="background-color: #666"] {
+            background-color: #757575 !important;
+        }
+
+        [style*="background-color: #666"]:hover {
+            background-color: #666666 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="drawer-controls">
+        <h2>Cash Drawer Controls</h2>
+        <button onclick="startDrawer()">Start Cash Drawer Session</button>
+        <div class="drawer-operations" style="display: none;">
+            <input type="number" id="drawer-amount" placeholder="Amount" step="0.01">
+            <button onclick="handleCashOperation('in', 'drawer')">Pay In</button>
+            <button onclick="handleCashOperation('out', 'drawer')">Pay Out</button>
+            <button onclick="endDrawer()">End Cash Drawer Session</button>
+        </div>
+    </div>
+
+    <div class="operations-container">
+        <div class="devices-grid">
+            <div class="device-container" id="pos1" data-device-name="Main Register">
+                <div class="device-name">Main Register</div>
+                <div class="register">
+                    <div class="register-display"></div>
+                    <div class="register-stand"></div>
+                    <div class="cash-drawer"></div>
+                </div>
+                <div class="input-group">
+                    <input type="number" class="amount-input" placeholder="Amount" step="0.01">
+                    <input type="text" class="identifier-input" placeholder="Bill Identifier">
+                </div>
+                <div class="button-group">
+                    <button onclick="processMobilePayment('pos1')">Process Cash Payment</button>
+                    <button onclick="processCardPayment('pos1')" style="background-color: #666">Process Card Payment</button>
+                </div>
+                <div class="pending-transactions" id="pos1-pending"></div>
+            </div>
+
+            <div class="device-container" id="pos2" data-device-name="Handheld 1">
+                <div class="device-name">Handheld 1</div>
+                <div class="handheld">
+                    <div class="terminal-display">
+                        <div class="terminal-screen"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="number" class="amount-input" placeholder="Amount" step="0.01">
+                    <input type="text" class="identifier-input" placeholder="Bill Identifier">
+                </div>
+                <div class="button-group">
+                    <button onclick="processMobilePayment('pos2')">Process Cash Payment</button>
+                    <button onclick="processCardPayment('pos2')" style="background-color: #666">Process Card Payment</button>
+                </div>
+                <div class="pending-transactions" id="pos2-pending"></div>
+            </div>
+
+            <div class="device-container" id="pos3" data-device-name="Handheld 2">
+                <div class="device-name">Handheld 2</div>
+                <div class="handheld">
+                    <div class="terminal-display">
+                        <div class="terminal-screen"></div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="number" class="amount-input" placeholder="Amount" step="0.01">
+                    <input type="text" class="identifier-input" placeholder="Bill Identifier">
+                </div>
+                <div class="button-group">
+                    <button onclick="processMobilePayment('pos3')">Process Cash Payment</button>
+                    <button onclick="processCardPayment('pos3')" style="background-color: #666">Process Card Payment</button>
+                </div>
+                <div class="pending-transactions" id="pos3-pending"></div>
+            </div>
+        </div>
+
+        <div class="drawer-summary">
+            <h3>Cash Drawer Balance: $<span id="cash-drawer-balance">0.00</span></h3>
+            <h4>Pending Cash: $<span id="pending-cash-total">0.00</span></h4>
+            <div class="transaction-history">
+                <h4>Transaction History</h4>
+                <div id="transaction-log"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isDrawerOpen = false;
+        let cashDrawerBalance = 0;
+        let pendingCashTotal = 0;
+        let pendingTransactions = [];
+        let completedTransactions = [];
+
+        function startDrawer() {
+            const startingCash = parseFloat(prompt("Enter starting cash amount:"));
+            if (isNaN(startingCash)) {
+                alert("Please enter a valid number for starting cash");
+                return;
+            }
+            isDrawerOpen = true;
+            cashDrawerBalance = startingCash;
+            completedTransactions.push({
+                id: Date.now(),
+                amount: startingCash,
+                identifier: 'Starting Balance',
+                deviceName: 'Main Register',
+                type: 'starting'
+            });
+            document.querySelector('.operations-container').style.display = 'block';
+            document.querySelector('.drawer-operations').style.display = 'flex';
+            document.querySelector('.drawer-controls button').style.display = 'none';
+            updateDisplays();
+        }
+
+        function endDrawer() {
+            if (pendingTransactions.length > 0) {
+                alert("Please reconcile all pending transactions before ending the drawer session.");
+                return;
+            }
+
+            const expectedBalance = cashDrawerBalance;
+            const closingBalance = parseFloat(prompt(`Expected cash drawer balance is $${expectedBalance.toFixed(2)}\n\nPlease enter the actual closing balance:`));
+            
+            if (isNaN(closingBalance)) {
+                alert("Please enter a valid number for the closing balance");
+                return;
+            }
+
+            const variance = closingBalance - expectedBalance;
+            const varianceText = variance >= 0 ? `+$${variance.toFixed(2)}` : `-$${Math.abs(variance).toFixed(2)}`;
+            
+            const confirmMessage = `Drawer Summary:\n\n` +
+                                 `Expected Balance: $${expectedBalance.toFixed(2)}\n` +
+                                 `Actual Balance: $${closingBalance.toFixed(2)}\n` +
+                                 `Variance: ${varianceText}\n\n` +
+                                 `Are you sure you want to end this drawer session?`;
+
+            if (confirm(confirmMessage)) {
+                // Add closing balance to transaction history
+                completedTransactions.push({
+                    id: Date.now(),
+                    amount: closingBalance,
+                    identifier: `Closing Balance (Variance: ${varianceText})`,
+                    deviceName: 'Main Register',
+                    type: 'closing'
+                });
+
+                // Update display one last time to show the closing entry
+                updateDisplays();
+
+                // Wait a moment to show the final transaction log before resetting
+                setTimeout(() => {
+                    isDrawerOpen = false;
+                    cashDrawerBalance = 0;
+                    pendingCashTotal = 0;
+                    pendingTransactions = [];
+                    completedTransactions = [];
+                    document.querySelector('.operations-container').style.display = 'none';
+                    document.querySelector('.drawer-operations').style.display = 'none';
+                    document.querySelector('.drawer-controls button').style.display = 'block';
+                    updateDisplays();
+                }, 3000);
+            }
+        }
+
+        function handleCashOperation(type, source) {
+            const amountInput = document.getElementById('drawer-amount');
+            const amount = parseFloat(amountInput.value);
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+
+            if (type === 'out' && amount > cashDrawerBalance) {
+                alert("Insufficient funds in drawer");
+                return;
+            }
+
+            cashDrawerBalance += type === 'in' ? amount : -amount;
+            
+            // Add to transaction history
+            completedTransactions.push({
+                id: Date.now(),
+                amount: amount,
+                identifier: type === 'in' ? 'Pay In' : 'Pay Out',
+                deviceName: 'Main Register',
+                type: type
+            });
+            
+            amountInput.value = '';
+            updateDisplays();
+        }
+
+        function processMobilePayment(deviceId) {
+            const deviceElement = document.getElementById(deviceId);
+            const amountInput = deviceElement.querySelector('.amount-input');
+            const identifierInput = deviceElement.querySelector('.identifier-input');
+            
+            const amount = parseFloat(amountInput.value);
+            const identifier = identifierInput.value.trim();
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+
+            if (!identifier) {
+                alert("Please enter a bill identifier");
+                return;
+            }
+
+            const deviceName = deviceElement.getAttribute('data-device-name');
+
+            if (deviceId === 'pos1') {
+                // Direct payment for Register
+                cashDrawerBalance += amount;
+                completedTransactions.push({
+                    id: Date.now(),
+                    amount: amount,
+                    identifier: identifier,
+                    deviceName: deviceName,
+                    type: 'direct'
+                });
+            } else {
+                // Pending payment for Handhelds
+                pendingCashTotal += amount;
+                pendingTransactions.push({
+                    id: Date.now(),
+                    amount: amount,
+                    identifier: identifier,
+                    deviceName: deviceName,
+                    deviceId: deviceId
+                });
+            }
+
+            amountInput.value = '';
+            identifierInput.value = '';
+            updateDisplays();
+        }
+
+        function reconcileSingleTransaction(transactionId) {
+            const transaction = pendingTransactions.find(t => t.id === transactionId);
+            if (transaction) {
+                cashDrawerBalance += transaction.amount;
+                pendingCashTotal -= transaction.amount;
+                completedTransactions.push({
+                    id: Date.now(),
+                    amount: transaction.amount,
+                    identifier: transaction.identifier,
+                    deviceName: transaction.deviceName,
+                    type: 'reconciled'
+                });
+                pendingTransactions = pendingTransactions.filter(t => t.id !== transactionId);
+                updateDisplays();
+            }
+        }
+
+        function updatePendingTransactions() {
+            const pendingLists = document.querySelectorAll('.pending-transactions');
+            pendingLists.forEach(list => {
+                list.innerHTML = '';
+            });
+
+            // Only show pending transactions under the register (pos1)
+            const registerPendingList = document.getElementById('pos1-pending');
+            registerPendingList.innerHTML = '<h4>Pending Cash Payments</h4>';
+            
+            pendingTransactions.forEach(transaction => {
+                const pendingItem = document.createElement('div');
+                pendingItem.className = 'pending-item';
+                const timestamp = new Date(transaction.id).toLocaleTimeString();
+                pendingItem.innerHTML = `
+                    <div class="pending-details">
+                        <div>Bill: ${transaction.identifier}</div>
+                        <div>Device: ${transaction.deviceName}</div>
+                        <div>Time: ${timestamp}</div>
+                        <div class="pending-amount">$${transaction.amount.toFixed(2)}</div>
+                    </div>
+                    <button onclick="reconcileSingleTransaction(${transaction.id})">Add to Drawer</button>
+                `;
+                registerPendingList.appendChild(pendingItem);
+            });
+        }
+
+        function updateTransactionLog() {
+            const logElement = document.getElementById('transaction-log');
+            logElement.innerHTML = '';
+            
+            completedTransactions.slice().reverse().forEach(transaction => {
+                const logItem = document.createElement('div');
+                logItem.className = 'transaction-log-item';
+                const timestamp = new Date(transaction.id).toLocaleTimeString();
+                logItem.innerHTML = `
+                    <div>
+                        <div>${transaction.identifier} - ${transaction.deviceName}</div>
+                        <div>${timestamp}</div>
+                    </div>
+                    <div class="transaction-amount">
+                        ${transaction.type === 'out' ? '-' : ''}$${transaction.amount.toFixed(2)}
+                    </div>
+                `;
+                logElement.appendChild(logItem);
+            });
+        }
+
+        function updateDisplays() {
+            document.getElementById('cash-drawer-balance').textContent = cashDrawerBalance.toFixed(2);
+            document.getElementById('pending-cash-total').textContent = pendingCashTotal.toFixed(2);
+            updatePendingTransactions();
+            updateTransactionLog();
+        }
+
+        function processCardPayment(deviceId) {
+            const deviceElement = document.getElementById(deviceId);
+            const amountInput = deviceElement.querySelector('.amount-input');
+            const identifierInput = deviceElement.querySelector('.identifier-input');
+            
+            const amount = parseFloat(amountInput.value);
+            const identifier = identifierInput.value.trim();
+            
+            if (isNaN(amount) || amount <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+
+            if (!identifier) {
+                alert("Please enter a bill identifier");
+                return;
+            }
+
+            const deviceName = deviceElement.getAttribute('data-device-name');
+            alert(`Card payment of $${amount.toFixed(2)} processed on ${deviceName} for ${identifier}`);
+            
+            amountInput.value = '';
+            identifierInput.value = '';
+        }
+
+        // Initialize displays
+        updateDisplays();
+    </script>
+    </body>
+</html>
